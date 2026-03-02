@@ -1,172 +1,141 @@
 import { Link } from "react-router-dom"
-import { useState } from "react"
 
 export default function Registro() {
-
-  const [rol, setRol] = useState("")
-  const [form, setForm] = useState({
-    nombre: "",
-    email: "",
-    password: "",
-    matricula: "",
-    carrera: "",
-    cuatrimestre: "",
-    edificio: "",
-    especialidad: ""
-  })
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log({ rol, ...form })
-    alert("Formulario enviado")
-  }
-
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
 
       <div className="bg-white w-full max-w-md rounded-xl shadow-md p-8 border">
 
-        {/* Header */}
+        {/* Logo */}
         <div className="text-center mb-6">
+          <div className="flex justify-center items-center gap-2 mb-2">
+            <div className="bg-green-600 text-white w-8 h-8 rounded-lg flex items-center justify-center font-bold">
+              G
+            </div>
+            <span className="text-lg font-semibold text-gray-800">
+              Green Core
+            </span>
+          </div>
+
           <h1 className="text-2xl font-bold text-gray-800">
-            Crear Cuenta
+            Crear Cuenta de Estudiante
           </h1>
+
+          <p className="text-gray-600 text-sm mt-2">
+            Únete a la iniciativa de reciclaje de tu universidad.
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Botón Google */}
+        <button className="w-full bg-green-700 text-white py-2 rounded-lg font-medium hover:bg-green-800 transition mb-6">
+          Registrarse con Google
+        </button>
 
-          {/* Selector de Rol */}
+        {/* Divider */}
+        <div className="flex items-center my-6">
+          <div className="grow border-t"></div>
+          <span className="mx-4 text-gray-500 text-sm">o</span>
+          <div className="grow border-t"></div>
+        </div>
+
+        {/* Formulario */}
+        <form className="space-y-4">
+
           <div>
-            <label className="block text-sm font-medium mb-1">
-              Tipo de Usuario
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Nombre Completo
             </label>
-            <select
-              name="rol"
-              value={rol}
-              onChange={(e) => setRol(e.target.value)}
-              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600"
-              required
-            >
-              <option value="">Selecciona tipo</option>
-              <option value="alumno">Alumno</option>
-              <option value="tutor">Tutor</option>
-              <option value="operador">Operador</option>
-              <option value="administrador">Administrador</option>
+            <input
+              type="text"
+              placeholder="Tu nombre completo"
+              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Correo Electrónico
+            </label>
+            <input
+              type="email"
+              placeholder="tu.correo@universidad.edu"
+              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Contraseña
+            </label>
+            <input
+              type="password"
+              placeholder="Crea una contraseña segura"
+              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Matrícula Universitaria
+            </label>
+            <input
+              type="text"
+              placeholder="Ej: A00123456"
+              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none"
+            />
+          </div>
+
+          {/* Carreras */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Carrera
+            </label>
+            <select className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none">
+              <option value="">Selecciona tu carrera</option>
+              <option>TSU en Desarrollo de Software</option>
+              <option>Ingeniería en Desarrollo y Gestión de Software Multiplataforma</option>
+              <option>Licenciatura en Capital Humano</option>
             </select>
           </div>
 
-          {/* Datos básicos */}
-          <input
-            type="text"
-            name="nombre"
-            placeholder="Nombre completo"
-            onChange={handleChange}
-            className="w-full border rounded-lg px-3 py-2"
-            required
-          />
+          {/* Cuatrimestre */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Cuatrimestre
+            </label>
+            <select className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-600 focus:outline-none">
+              <option value="">Selecciona tu cuatrimestre</option>
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Correo electrónico"
-            onChange={handleChange}
-            className="w-full border rounded-lg px-3 py-2"
-            required
-          />
+              {/* TSU */}
+              <optgroup label="TSU (1° al 5°)">
+                <option>1° Cuatrimestre</option>
+                <option>2° Cuatrimestre</option>
+                <option>3° Cuatrimestre</option>
+                <option>4° Cuatrimestre</option>
+                <option>5° Cuatrimestre</option>
+              </optgroup>
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Contraseña"
-            onChange={handleChange}
-            className="w-full border rounded-lg px-3 py-2"
-            required
-          />
+              {/* Ingeniería / Licenciatura */}
+              <optgroup label="Ingeniería / Licenciatura (7° al 10°)">
+                <option>7° Cuatrimestre</option>
+                <option>8° Cuatrimestre</option>
+                <option>9° Cuatrimestre</option>
+                <option>10° Cuatrimestre</option>
+              </optgroup>
 
-          {/* 🔥 SI ES ALUMNO */}
-          {rol === "alumno" && (
-            <>
-              <input
-                type="text"
-                name="matricula"
-                placeholder="Matrícula"
-                onChange={handleChange}
-                className="w-full border rounded-lg px-3 py-2"
-                required
-              />
-
-              <select
-               name="carrera"
-                onChange={handleChange}
-                className="w-full border rounded-lg px-3 py-2"
-                required
-              >
-                <option value="">Selecciona Carrera</option>
-                <option>TSU. Mantenimiento</option>
-                <option>Lic. Capital Humano</option>
-                <option>Ing. Desarrollo y Gestión de Software</option>
-              </select>
-
-              <select
-                name="cuatrimestre"
-                onChange={handleChange}
-                className="w-full border rounded-lg px-3 py-2"
-                required
-              >
-                <option value="">Selecciona cuatrimestre</option>
-                <option>1°</option>
-                <option>2°</option>
-                <option>3°</option>
-                <option>4°</option>
-                <option>5°</option>
-                <option>7°</option>
-                <option>8°</option>
-                <option>9°</option>
-                <option>10°</option>
-              </select>
-
-              {/* Edificio A - J */}
-              <select
-                name="edificio"
-                onChange={handleChange}
-                className="w-full border rounded-lg px-3 py-2"
-                required
-              >
-                <option value="">Edificio</option>
-                {["A","B","C","D","E","F","G","H","I","J"].map((letra) => (
-                  <option key={letra}>{letra}</option>
-                ))}
-              </select>
-            </>
-          )}
-
-          {/* 🔥 SI NO ES ALUMNO */}
-          {rol !== "" && rol !== "alumno" && (
-            <input
-              type="text"
-              name="especialidad"
-              placeholder="Especialidad / Área"
-              onChange={handleChange}
-              className="w-full border rounded-lg px-3 py-2"
-              required
-            />
-          )}
+            </select>
+          </div>
 
           <button
             type="submit"
-            className="w-full bg-green-700 text-white py-2 rounded-lg hover:bg-green-800 transition"
+            className="w-full bg-green-700 text-white py-2 rounded-lg font-medium hover:bg-green-800 transition"
           >
             Registrarse
           </button>
-
         </form>
 
         <p className="text-center text-sm text-gray-600 mt-6">
-          ¿Ya tienes cuenta?{" "}
+          ¿Ya tienes una cuenta?{" "}
           <Link to="/login" className="text-green-700 font-medium hover:underline">
             Iniciar Sesión
           </Link>
